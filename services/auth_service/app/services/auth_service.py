@@ -3,6 +3,10 @@ from app.models.user import VALID_ROLES, User
 
 
 def register_user(name, email, password, role="despacho"):
+      
+    if not all(isinstance(v, str) for v in (name, email, password, role)):
+        return None, "Nombre, correo , contrasenia y rol deben ser texto" , 400
+
     clean_name = (name or "").strip()
     clean_email = (email or "").strip().lower()
     clean_role = (role or "").strip().lower()
@@ -33,6 +37,10 @@ def register_user(name, email, password, role="despacho"):
 
 
 def authenticate_user(email, password):
+      
+    if not all(isinstance(v, str) for v in (email, password)):
+        return None, "correo , contrasenia debe ser texto" , 400
+
     clean_email = (email or "").strip().lower()
 
     if not clean_email or not password:
@@ -51,6 +59,11 @@ def authenticate_user(email, password):
 
     return user, "Login exitoso", 200
 
+
+def get_all_users():
+    return User.query.filter(
+        User.deleted_at.is_(None)
+    ).order_by(User.id.asc()).all()
 
 def get_user_by_id(user_id):
     return User.query.filter(
