@@ -3,6 +3,7 @@
 API backend modular construida en **Python + Flask** con arquitectura de **microservicios desacoplados** y **capas internas** (`models` → `services` → `routes`). Su objetivo es centralizar pedidos, tablero de comandas para cocina, respuestas rápidas para WhatsApp Business y corte de caja diario.
 
 > **Versión actual del proyecto:** `v0.1.0` — Módulo 1 (`auth_service`) completado y verificado.  
+> **Documentación por módulo:** [Módulo 1 — `auth_service`](docs/modulo-01-auth-service.md)  
 > **Documento original de requerimientos:** [BLUEPRINT_SISTEMA_PEDIDOS.md](BLUEPRINT_SISTEMA_PEDIDOS.md)
 
 ---
