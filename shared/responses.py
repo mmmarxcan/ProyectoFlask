@@ -29,3 +29,9 @@ def register_error_handlers(app):
     @app.errorhandler(500)
     def internal_error(error):
         return error_response("Error interno del servidor", 500)
+    @app.errorhandler(429)
+    def too_many_requests(error):
+        return error_response(
+            "Demasiados intentos, espere un momento antes de volver a intentar",
+            429
+        )

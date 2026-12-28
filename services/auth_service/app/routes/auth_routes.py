@@ -9,7 +9,7 @@ from app.services.auth_service import (
 )
 from shared.decorators import role_required
 from shared.responses import error_response, success_response
-
+from app.extensions import limiter
 
 auth_bp = Blueprint("auth", __name__, url_prefix="/auth")
 
@@ -29,6 +29,7 @@ def register():
     return success_response(user.to_dict(), message, status_code)
 
 @auth_bp.route("/login", methods=["POST"])
+@limiter.limit("5 per minute")
 def login():
     data = request.get_json(silent=True) or {}
     user, message, status_code = authenticate_user(

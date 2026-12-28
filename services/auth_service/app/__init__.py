@@ -1,7 +1,7 @@
 from flask import Flask
 
 from app.config import Config
-from app.extensions import db, jwt, migrate
+from app.extensions import db, jwt, migrate,limiter
 from app.routes.auth_routes import auth_bp
 from shared.responses import success_response, register_error_handlers
 
@@ -13,7 +13,7 @@ def create_app():
     migrate.init_app(app,db)
     jwt.init_app(app)
     app.json.sort_keys = False # ordenamiento alfabetico en el request desactivado
-
+    limiter.init_app(app)
 
     from app.models import user
     
